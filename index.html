@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Daddy Maxim! 🌙</title>
+    <style>
+        body, html { margin: 0; padding: 0; overflow: hidden; background: #000; font-family: 'Arial', sans-serif; height: 100%; width: 100%; }
+        #game-container { position: relative; width: 100vw; height: 100vh; background: radial-gradient(circle at top, #1a1a2e, #000); transition: filter 1s ease; }
+        
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.8; animation: twinkle 2s infinite ease-in-out; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        .moon-surface { position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%); width: 1500px; height: 400px; background: #888; border-radius: 50%; box-shadow: inset 0 30px 60px rgba(0,0,0,0.8); z-index: 1; }
+
+        .character { position: absolute; bottom: 180px; width: 140px; transition: all 0.5s ease; z-index: 5; text-align: center; }
+        #maxim { left: 15%; } 
+        #ghazi { left: 65%; } 
+        
+        .char-img { width: 100%; border-radius: 20px; border: 3px solid #ff4d6d; box-shadow: 0 0 20px rgba(255,77,109,0.5); object-fit: cover; height: 180px; background: #222; }
+        .label { margin-bottom: 10px; color: white; font-size: 14px; font-weight: bold; background: rgba(0,0,0,0.7); padding: 4px 10px; border-radius: 10px; display: inline-block; border: 1px solid #ff4d6d; }
+
+        #dialogue-box { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: 80%; background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 20px; display: none; z-index: 100; text-align: center; box-shadow: 0 0 30px rgba(255,77,109,0.7); border: 2px solid #ff4d6d; }
+        .btn { padding: 12px 25px; margin: 10px; cursor: pointer; border: none; border-radius: 10px; background: #ff4d6d; color: white; font-weight: bold; font-size: 16px; transition: transform 0.2s; box-shadow: 0 4px 0 #c9183b; }
+        .btn:active { transform: translateY(4px); box-shadow: 0 0 0; }
+
+        .heart { position: absolute; font-size: 40px; cursor: pointer; user-select: none; z-index: 10; filter: drop-shadow(0 0 5px white); }
+
+        #final-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; justify-content: center; align-items: center; z-index: 1000; text-align: center; padding: 25px; box-sizing: border-box; }
+        #final-text { color: #fff; font-size: 19px; line-height: 1.5; text-shadow: 2px 2px 5px #000; font-family: 'Trebuchet MS', sans-serif; background: rgba(0,0,0,0.8); padding: 20px; border-radius: 20px; border: 2px solid #ff4d6d; white-space: pre-wrap; max-width: 90%; }
+        .blur-active { filter: blur(12px); }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div class="moon-surface"></div>
+    
+    <div id="maxim" class="character">
+        <div class="label">Daddy Maxim</div>
+        <img src="https://h.top4top.io/p_374444vzy1.jpg" class="char-img" alt="Maxim">
+    </div>
+
+    <div id="ghazi" class="character">
+        <div class="label">Ghaazi The GoodBoy</div>
+        <img src="https://b.top4top.io/p_37447jxhe1.jpg" class="char-img" alt="Ghaazi">
+    </div>
+</div>
+
+<div id="dialogue-box">
+    <p id="dialogue-text" style="font-size: 18px; color: #333; font-weight: bold;"></p>
+    <div id="options"></div>
+</div>
+
+<div id="final-screen">
+    <div id="final-text"></div>
+</div>
+
+<script>
+    for(let i=0; i<60; i++) {
+        let star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = Math.random()*3+'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random()*100+'%';
+        star.style.top = Math.random()*100+'%';
+        document.body.appendChild(star);
+    }
+
+    let score = 0;
+    const dialogueBox = document.getElementById('dialogue-box');
+    const dialogueText = document.getElementById('dialogue-text');
+    const options = document.getElementById('options');
+    const finalScreen = document.getElementById('final-screen');
+    const gameContainer = document.getElementById('game-container');
+
+    setTimeout(() => {
+        showDialogue("Ghaazi: Do you Love me?", [
+            { text: "Yes", action: startHeartGame },
+            { text: "Also Yes 😾", action: startHeartGame }
+        ]);
+    }, 1500);
+
+    function showDialogue(text, choices) {
+        dialogueBox.style.display = 'block';
+        dialogueText.innerText = text;
+        options.innerHTML = '';
+        choices.forEach(choice => {
+            let btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = choice.text;
+            btn.onclick = choice.action;
+            options.appendChild(btn);
+        });
+    }
+
+    function startHeartGame() {
+        dialogueBox.style.display = 'none';
+        document.getElementById('maxim').style.left = '42%';
+        document.getElementById('ghazi').style.left = '48%';
+        
+        let timeLeft = 12; 
+        let gameInterval = setInterval(() => {
+            spawnHeart();
+            timeLeft--;
+            if (timeLeft <= 0) {
+                clearInterval(gameInterval);
+                setTimeout(endHeartGame, 1500);
+            }
+        }, 700);
+    }
+
+    function spawnHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 80 + 10 + '%';
+        heart.style.top = Math.random() * 60 + 10 + '%';
+        heart.onclick = () => {
+            score++;
+            heart.style.transform = 'scale(2)';
+            setTimeout(() => heart.remove(), 100);
+        };
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+
+    function endHeartGame() {
+        showDialogue(`Ghaazi: How many did you get, love?`, [
+            { text: score, action: () => checkScore(score) },
+            { text: score + 1, action: () => checkScore(score + 1) },
+            { text: score - 1, action: () => checkScore(score - 1) }
+        ]);
+    }
+
+    function checkScore(chosen) {
+        if (chosen === score) {
+            showDialogue("Ghaazi: Ah you better than me in this, Daddy 😔", [{ text: "Click for my Surprise..", action: showFinalMessage }]);
+        } else {
+            showDialogue("Ghaazi: Nooo you cheating, Daddy 😾, but i love you 🥺💋", [{ text: "Click for my Surprise..", action: showFinalMessage }]);
+        }
+    }
+
+    function showFinalMessage() {
+        dialogueBox.style.display = 'none';
+        gameContainer.classList.add('blur-active');
+        finalScreen.style.display = 'flex';
+        
+        if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 500]);
+
+        const message = "Dear, my lov, Happy Birthday to you, I’m so happy i’m with and i wish you the best year of your life this year, i wish i was there celebrating with you, maybe next Birthday? Who knows, I lov you so much, And of course more than you do hehe, i wish you achieve all your dreams and goals this year, you are the sweetest, prettiest, cutest, most kind heart and lovely soul i have ever met, and i wish we stay together forever, I lov you from the deepest part of my heart, Daddy, Mwaaaah💋.\n\n- Ghaazi.";
+
+        let i = 0;
+        const finalTextDiv = document.getElementById('final-text');
+        function typeWriter() {
+            if (i < message.length) {
+                finalTextDiv.innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 35);
+            }
+        }
+        typeWriter();
+    }
+</script>
+
+</body>
+</html>
